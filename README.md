@@ -1,72 +1,36 @@
-# AutoStore-Style Decanting WCS (Portfolio)
+# AutoStore-style Decanting WCS
 
-This project demonstrates a simplified, production-style **AutoStore decanting workflow**
-implemented as a **Warehouse Control System (WCS)** service.
+Independent Python warehouse control system demonstration by Victor Olaye. Models decant orders, simulated robot and port behaviour, state transitions and execution traces without proprietary AutoStore internals.
 
-## What this shows
-- Event-driven decant order orchestration
-- Deterministic state machine (CREATED → COMPLETED)
-- Simulated robot interaction and port behavior
-- Traceable execution log (operator / integrator visibility)
-- API-first design aligned with WMS/WCS integration patterns
+## Design focus
 
-## Why this matters
-Decanting is a real operational bottleneck in AutoStore environments.
-This project models how a WCS coordinates orders, robot actions, and system state
-without relying on proprietary AutoStore internals.
+- API-first WMS/WCS integration patterns
+- Deterministic order state transitions
+- Simulated robot interactions and operational traceability
+- Fault injection, operator recovery guidance and observability concepts
 
----
+## Repository structure
 
-## What this is
+- [Application source](src/)
+- [Tests](tests/)
+- [Project configuration](pyproject.toml)
 
-A simplified, production-style **AutoStore decanting workflow** implemented as a
-**Warehouse Control System (WCS)** service.
+## Local demonstration
 
-The service accepts decant orders via API, simulates robot and port behavior,
-and returns a full execution trace from order creation to completion.
-
-## Key features
-
-- API-first design aligned with WMS/WCS integration patterns
-- Deterministic state machine (CREATED → IN_PROGRESS → COMPLETED)
-- Traceable execution log for operational visibility
-- Simulated robot and port interaction
-- Automated health validation using pytest
-
-## How to run
+Inspect the project configuration and install its declared dependencies in an isolated Python environment. The documented entry point is:
 
 ```bash
-# Activate virtual environment
-.venv\Scripts\activate
-
-# Start API
 python -m uvicorn app.main:app --app-dir src --reload
+```
 
+Open http://127.0.0.1:8000/docs to inspect the available API. The documented example uses POST `/decant/order` with this payload (check against the current schema):
 
-## Demo
-
-Open Swagger:
-- http://127.0.0.1:8000/docs
-
-Run:
-- POST `/decant/order`
-
-Request:
 ```json
-{
-  "sku": "SKU-123",
-  "quantity": 5,
-  "bin_id": "BIN-A01"
-}
-<<<<<<< HEAD
-## Project Milestones
+{"sku":"SKU-123","quantity":5,"bin_id":"BIN-A01"}
+```
 
-- Initial AutoStore-style decanting WCS with deterministic state machine
-- API-first design with Swagger-based demo
-- Fault injection for tote availability and robot pick failures
-- Operator-centric fault handling with guidance and recovery actions
-- Lightweight runtime metrics for observability
-=======
+Run the included tests using pytest after installing test dependencies. Runtime results have not been independently verified in this documentation revision.
 
+This is a simulation portfolio, not a validated production integration.
 
->>>>>>> 86760b4 (Document project milestones and operational capabilities)
+[Professional website](https://victorolaye.com)
